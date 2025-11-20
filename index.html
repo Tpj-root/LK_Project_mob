@@ -11,7 +11,7 @@
         }
         body {
             margin: 0;
-            padding: 20px;
+            padding: 10px;
             background-color: #f5f5f5;
         }
         .container {
@@ -20,38 +20,60 @@
             background-color: white;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 20px;
+            padding: 15px;
         }
         h1 {
             text-align: center;
             color: #333;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
         }
         .file-selector {
-            margin-bottom: 20px;
-            text-align: center;
+            margin-bottom: 15px;
         }
         .file-input-container {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             gap: 10px;
             margin-bottom: 10px;
+        }
+        .file-input-row {
+            display: flex;
             flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
         }
         .file-input-container input[type="file"] {
             display: none;
         }
         .file-input-container label {
             display: inline-block;
-            padding: 10px 20px;
+            padding: 12px 20px;
             background-color: #4a90e2;
             color: white;
             border-radius: 4px;
             cursor: pointer;
             transition: background-color 0.3s;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
         }
         .file-input-container label:hover {
             background-color: #3a7bc8;
+        }
+        #clear-data {
+            padding: 12px 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            flex: 1;
+            min-width: 140px;
+        }
+        #clear-data:hover {
+            background-color: #c0392b;
         }
         .file-info {
             margin-top: 10px;
@@ -61,6 +83,7 @@
         .file-status {
             margin-top: 10px;
             font-weight: bold;
+            text-align: center;
         }
         .file-status.success {
             color: #28a745;
@@ -70,9 +93,19 @@
         }
         .search-form {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
+            grid-template-columns: 1fr;
+            gap: 12px;
             margin-bottom: 20px;
+        }
+        @media (min-width: 768px) {
+            .search-form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .search-form {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
         .form-group {
             display: flex;
@@ -82,12 +115,14 @@
             margin-bottom: 5px;
             font-weight: bold;
             color: #555;
+            font-size: 14px;
         }
         input {
-            padding: 8px 12px;
+            padding: 12px;
             border: 1px solid #ddd;
             border-radius: 4px;
-            font-size: 14px;
+            font-size: 16px; /* Better for mobile */
+            width: 100%;
         }
         input:focus {
             outline: none;
@@ -102,12 +137,19 @@
         }
         .results-header {
             background-color: #f8f9fa;
-            padding: 10px 15px;
+            padding: 12px 15px;
             font-weight: bold;
             border-bottom: 1px solid #ddd;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+        @media (min-width: 768px) {
+            .results-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
         }
         .results-table-container {
             max-height: 500px;
@@ -116,18 +158,21 @@
         .results-table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 600px; /* Ensure table doesn't get too narrow */
         }
         .results-table th {
             background-color: #f1f1f1;
-            padding: 10px;
+            padding: 12px 8px;
             text-align: left;
             border-bottom: 1px solid #ddd;
             position: sticky;
             top: 0;
+            font-size: 14px;
         }
         .results-table td {
-            padding: 10px;
+            padding: 12px 8px;
             border-bottom: 1px solid #eee;
+            font-size: 14px;
         }
         .results-table tr:hover {
             background-color: #f9f9f9;
@@ -142,13 +187,16 @@
             justify-content: center;
             margin-top: 15px;
             gap: 5px;
+            flex-wrap: wrap;
         }
         .pagination button {
-            padding: 5px 10px;
+            padding: 8px 12px;
             border: 1px solid #ddd;
             background-color: white;
             cursor: pointer;
             border-radius: 3px;
+            min-width: 44px; /* Better touch target */
+            min-height: 44px;
         }
         .pagination button.active {
             background-color: #4a90e2;
@@ -171,6 +219,12 @@
         .stats {
             font-size: 14px;
             color: #666;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .stats {
+                text-align: left;
+            }
         }
         .progress-bar {
             width: 100%;
@@ -186,6 +240,35 @@
             width: 0%;
             transition: width 0.3s;
         }
+        
+        /* Mobile-specific improvements */
+        @media (max-width: 767px) {
+            body {
+                padding: 5px;
+            }
+            .container {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+            .file-input-container label, #clear-data {
+                padding: 14px 16px;
+                font-size: 16px;
+            }
+            input {
+                padding: 14px;
+            }
+            .results-table th, .results-table td {
+                padding: 10px 6px;
+                font-size: 13px;
+            }
+            .pagination button {
+                padding: 10px;
+                min-width: 40px;
+                min-height: 40px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -194,13 +277,16 @@
         
         <div class="file-selector">
             <div class="file-input-container">
-                <input type="file" id="file1" accept=".csv">
-                <label for="file1">Upload Trichy1.csv</label>
-                
-                <input type="file" id="file2" accept=".csv">
-                <label for="file2">Upload Trichy2.csv</label>
-                
-                <button id="clear-data">Clear All Data</button>
+                <div class="file-input-row">
+                    <input type="file" id="file1" accept=".csv">
+                    <label for="file1">Upload Trichy1.csv</label>
+                    
+                    <input type="file" id="file2" accept=".csv">
+                    <label for="file2">Upload Trichy2.csv</label>
+                </div>
+                <div class="file-input-row">
+                    <button id="clear-data">Clear All Data</button>
+                </div>
             </div>
             <div id="file-status" class="file-status"></div>
             <div class="progress-bar">
